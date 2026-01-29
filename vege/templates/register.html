@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% block start %}
+
+{% if messages %}
+  <div class="messages-container">
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<style>
+  .messages-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1050;
+    max-width: 320px;
+}
+
+  .login-page {
+    min-height: 100vh;
+    display: flex;
+    background: #fff7ed;
+  }
+
+
+  .login-left {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+  }
+
+  
+  .login-card {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+  }
+
+  .login-card h2 {
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+
+  .login-card p {
+    color: #444;
+    margin-bottom: 25px;
+    text-align: center;
+  }
+
+  .form-control {
+    border-radius: 10px;
+    padding: 12px;
+  }
+
+  .btn-login {
+    background: linear-gradient(135deg, #198754, #28a745);
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    font-weight: 600;
+  }
+
+
+  .login-right {
+    flex: 1;
+    background: url("https://images.unsplash.com/photo-1546069901-ba9599a7e63c")
+      center / cover no-repeat;
+  }
+
+  .extra-links {
+    text-align: center;
+  }
+
+  .extra-links a {
+    color: #198754;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+
+  @media (max-width: 768px) {
+    .login-right {
+      display: none;
+    }
+  }
+</style>
+
+<div class="login-page">
+
+  <!-- left card-->
+  <div class="login-left">
+    <div class="login-card">
+
+      <h2>🍽️ Recipe Register</h2>
+      <p>Welcome! Please register to continue</p>
+
+      <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input
+            type="email"
+            name="email"
+            class="form-control"
+            placeholder="Enter your email"
+            required
+          >
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Username</label>
+          <input
+            type="text"
+            name="username"
+            class="form-control"
+            placeholder="Enter your username"
+            required
+          >
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input
+            type="password"
+            name="password"
+            class="form-control"
+            placeholder="Enter your password"
+            required
+          >
+        </div>
+         <div class="mb-3">
+          <label class="form-label">Confirm Password</label>
+          <input
+            type="password"
+            name="confirm_password"
+            class="form-control"
+            placeholder="Enter your password"
+            required
+          >
+        </div>
+
+        <button type="submit" class="btn btn-login w-100 text-white">
+          Register
+        </button>
+      </form>
+
+      <div class="extra-links mt-3">
+        Already have an account?
+        <a href="{% url 'Login_page' %}">Login</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- right side image -->
+  <div class="login-right"></div>
+
+</div>
+
+{% endblock %}

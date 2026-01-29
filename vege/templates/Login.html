@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block start %}
+
+<style>
+  .login-page {
+    min-height: 100vh;
+    display: flex;
+    background: #fff7ed;
+  }
+
+  /* LEFT SIDE */
+  .login-left {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+  }
+
+  /* LOGIN CARD */
+  .login-card {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+  }
+
+  .login-card h2 {
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+
+  .login-card p {
+    color: #444;
+    margin-bottom: 25px;
+    text-align: center;
+  }
+
+  .form-control {
+    border-radius: 10px;
+    padding: 12px;
+  }
+
+  .btn-login {
+    background: linear-gradient(135deg, #198754, #28a745);
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    font-weight: 600;
+  }
+
+  /* RIGHT SIDE IMAGE */
+  .login-right {
+    flex: 1;
+    background: url("https://images.unsplash.com/photo-1546069901-ba9599a7e63c")
+      center / cover no-repeat;
+  }
+
+  .extra-links {
+    text-align: center;
+  }
+
+  .extra-links a {
+    color: #198754;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .login-right {
+      display: none;
+    }
+  }
+</style>
+
+<div class="login-page">
+
+  <!-- LEFT: LOGIN CARD -->
+  <div class="login-left">
+    <div class="login-card">
+
+      <h2>🍽️ Recipe Login</h2>
+      <p>Welcome back! Please login to continue</p>
+
+      <form method="post">
+        {% csrf_token %}
+
+        <div class="mb-3">
+          <label class="form-label">Username</label>
+          <input
+            type="text"
+            name="username"
+            class="form-control"
+            placeholder="Enter username"
+            required
+          >
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input
+            type="password"
+            name="password"
+            class="form-control"
+            placeholder="Enter password"
+            required
+          >
+        </div>
+
+        <button type="submit" class="btn btn-login w-100 text-white">
+          Login
+        </button>
+      </form>
+
+      <div class="extra-links mt-3">
+        Don’t have an account?
+        <a href="{% url 'register' %}">Register</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RIGHT: IMAGE -->
+  <div class="login-right"></div>
+
+</div>
+
+{% endblock %}
+ 

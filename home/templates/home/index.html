@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block start %}
+<h1>This is a Index Page</h1>
+<a href="/contact/">
+    contact
+</a>
+<div></div>
+<a href="/about/">
+    about
+</a>
+
+    <h1>This Template is return by Django Server</h1>
+  
+   <table>
+  <tr>
+    <th>S.NO</th>
+    <th>Name</th>
+    <th>Age</th>
+    <th>Vote</th>
+  </tr>
+  {% for people in peoples %}
+  <tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{people.name}}</td>
+    <td>{{people.age}}</td>
+    <td  {% if people.age < 18 %} style="background:red" {% endif%}>
+    {% if people.age >= 18 %}
+    vote
+    {% else%}
+    -----
+    {% endif%}
+    </td>
+  </tr>
+  <tr>
+    
+  </tr>
+  {% endfor %}
+</table>
+<p>
+    {% if "Cucumber" in vegetables or "Tomato" in vegetables %}
+      Yes Available
+    {% else %} 
+     Not Available
+    {% endif %}
+</p>
+
+
+{% endblock %}
